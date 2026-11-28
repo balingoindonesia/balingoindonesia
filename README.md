@@ -1,4 +1,7 @@
-# Balingo
+<div align="center">
+  <img src="./Logo%20Balingo.png" alt="Logo Balingo" width="250" />
+  <h1>Balingo</h1>
+</div>
 
 **Platform web edukasi interaktif untuk belajar Aksara Bali dengan cara yang ringan, visual, dan menyenangkan.**
 
