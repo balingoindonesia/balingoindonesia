@@ -32,25 +32,9 @@ Progres belajar dicatat melalui XP, level (kebutuhan naik level mengikuti rumus 
 
 Siswa juga dapat mengerjakan misi harian statis yang direset setiap hari kalender WITA untuk memperoleh XP dan Kepeng (koin virtual yang tampil di profil). Di sisi antarmuka, animasi reaksi jawaban, progres XP, Kepeng, klaim misi, dan perubahan Hearts ditangani oleh Rive (`@rive-app/react-canvas`).
 
-## Arsitektur dan tech stack
-
-Balingo dibangun sebagai modular monolith dalam satu repositori Next.js (App Router), dengan pemisahan antara antarmuka frontend dan endpoint backend di `/api/...`. Seluruh logika bisnis, seperti pengecekan Cocokkan Kata, pengurangan Hearts, perhitungan XP, Kepeng, dan streak WITA, diproses di server dalam transaksi database. Endpoint pengiriman jawaban dan klaim hadiah juga memakai `idempotency_key` untuk mencegah transaksi ganda saat koneksi terputus atau tombol ditekan berulang kali.
-
-| Bagian | Teknologi | Peran |
-| :--- | :--- | :--- |
-| Framework | Next.js (App Router), React, TypeScript | Aplikasi web responsif dan REST API Routes (`/api/...`) |
-| UI dan styling | Tailwind CSS, `shadcn/ui` | Komponen antarmuka ramah layar sentuh (target ketuk minimal `44×44px`) |
-| Animasi dan state | Rive (`@rive-app/react-canvas`), Zustand | Animasi gamifikasi dan state UI sementara |
-| Validasi | Zod | Validasi payload API dan skema data seed |
-| Database dan ORM | Supabase PostgreSQL, Drizzle ORM | Pengelolaan 14 tabel canonical dan transaksi SQL *type-safe* |
-| Aset statis | Next.js `public/` | Penyimpanan SVG aksara, gambar panduan tulis, dan file `.riv` |
-| Pengujian dan hosting | Vitest, Playwright, Vercel | Unit test logika bisnis, pengujian E2E, dan deployment |
 
 ## Status proyek
 
 Saat ini Balingo masih berada pada tahap pengembangan MVP. Fitur seperti latihan menulis interaktif dengan kanvas tracing, Pengangge Suara dan audio pelafalan, toko Kepeng, lencana (*achievement*), serta portal admin sengaja ditunda ke fase setelah MVP.
 
-## Kontak
 
-- Website: `[tambahkan-url-jika-sudah-ada]`
-- Email: `[tambahkan-email-kontak]`
